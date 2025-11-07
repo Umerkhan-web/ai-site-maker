@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* --------- Color tokens (light/dark) --------- */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;  /* fallback when gradient not used */
+    --foreground: #ededed;
+  }
+}
+
+/* --------- Base --------- */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+}
+
+/* --------- Smokey purple/black background ---------- */
+.app-bg {
+  position: relative;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, #2b1648 0%, rgba(19, 11, 32, 0) 60%),
+    radial-gradient(900px 500px at 100% 10%, #3f0f58 0%, rgba(24, 12, 39, 0) 55%),
+    radial-gradient(1400px 700px at 50% 120%, #1e0f2e 0%, #0c0a13 70%);
+  background-color: #0b0a12; /* solid fallback */
+}
+
+/* soft “smoke” + grain overlay */
+.app-bg::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 280px at 15% 10%, rgba(147, 51, 234, 0.16), transparent 60%),
+    radial-gradient(700px 320px at 85% 20%, rgba(168, 85, 247, 0.12), transparent 60%),
+    radial-gradient(900px 520px at 50% 120%, rgba(109, 40, 217, 0.16), transparent 65%),
+    repeating-radial-gradient(circle at 10% 10%, rgba(255,255,255,0.02) 0 2px, transparent 2px 4px);
+  mix-blend-mode: screen;
+}
+
+/* --------- Reusable gradient buttons ---------- */
+.btn {
+  --btn-from: #a855f7;      /* violet-500 */
+  --btn-mid:  #7c3aed;      /* violet-600 */
+  --btn-to:   #5b21b6;      /* violet-800 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .75rem 1.25rem;
+  border-radius: .75rem;
+  color: #fff;
+  font-weight: 600;
+  background-image: linear-gradient(135deg, var(--btn-from), var(--btn-mid), var(--btn-to));
+  background-size: 180% 180%;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.28);
+  transition: transform .15s ease, box-shadow .22s ease, background-position .6s ease;
+}
+
+.btn:hover {
+  background-position: right center;
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(124, 58, 237, 0.38);
+}
+
+.btn:active {
+  transform: scale(.98);
+}
+
+/* darker/neutral version for secondary actions */
+.btn-secondary {
+  --btn-from: #4b5563; /* gray-600 */
+  --btn-mid:  #374151; /* gray-700 */
+  --btn-to:   #111827; /* gray-900 */
+  color: #e5e7eb;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+}
+
+/* small helper */
+.btn-sm { padding: .5rem .9rem; border-radius: .6rem; }
+
+/* optional glass card look */
+@supports (backdrop-filter: blur(10px)) {
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.elevate {
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover { transition: none; transform: none; }
+}
